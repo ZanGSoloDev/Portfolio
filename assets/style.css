@@ -125,7 +125,7 @@ img { max-width: 100%; display: block; }
 .about-text { min-width: 0; }
 .about-text p { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
 .code-block { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px;
-  font: 14px/1.9 var(--mono); margin-top: 24px; overflow: auto; }
+  font: 14px/1.9 var(--mono); margin-top: 24px; white-space: pre-wrap; overflow: hidden; }
 .code-block .kw { color: #ff7b72; } .code-block .key { color: var(--accent-2); } .code-block .str { color: var(--warn); }
 .code-block .cm { color: var(--dim); }
 .empty { color: var(--muted); font-family: var(--mono); }

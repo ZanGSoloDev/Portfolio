@@ -191,6 +191,10 @@ const Portfolio = (() => {
     // About
     const about = [].concat(p.about || []).map((t) => `<p>${esc(t)}</p>`).join('');
     const str = (v) => `<span class="str">"${esc(v)}"</span>`;
+    // Long stack lists are split over several lines (5 items per line) so everything stays visible
+    const chunks = [];
+    for (let i = 0; i < stack.length; i += 5) chunks.push(stack.slice(i, i + 5).map(str).join(', '));
+    const stackLines = chunks.length > 1 ? `\n    ${chunks.join(',\n    ')},\n  ` : (chunks[0] || '');
     document.getElementById('about-content').innerHTML = `
       <div class="about">
         <div><h2><span class="num">02.</span> About</h2></div>
@@ -198,7 +202,7 @@ const Portfolio = (() => {
           <pre class="code-block"><span class="cm">// me.js</span>
 <span class="kw">const</span> me = {
   <span class="key">name</span>: ${str(p.name)},${p.location ? `\n  <span class="key">location</span>: ${str(p.location)},` : ''}
-  <span class="key">stack</span>: [${stack.map(str).join(', ')}],${vcs.length ? `\n  <span class="key">versionControl</span>: [${vcs.map(str).join(', ')}],` : ''}
+  <span class="key">stack</span>: [${stackLines}],${vcs.length ? `\n  <span class="key">versionControl</span>: [${vcs.map(str).join(', ')}],` : ''}
   <span class="key">available</span>: <span class="kw">${p.available === false ? 'false' : 'true'}</span>,
 };</pre>
         </div>

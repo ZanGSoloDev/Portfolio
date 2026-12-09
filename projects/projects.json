@@ -13,7 +13,7 @@
     "avatar": "",
     "cv": "",
     "about": [],
-    "skills": ["Unreal Engine", "Unity", "Godot", "C++", "C#", "GDScript", "Python"],
+    "skills": ["Unreal Engine", "Unity", "Godot", "C++", "C#", "GDScript", "Python", "Lua"],
     "versionControl": ["Git", "Perforce"],
     "available": true,
     "email": "",
