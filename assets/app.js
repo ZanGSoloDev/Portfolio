@@ -146,7 +146,8 @@ const Portfolio = (() => {
       <div>
         <p class="hello">// hi, I'm</p>
         <h1>${esc(p.name)}</h1>
-        ${p.role ? `<p class="role">&gt; ${esc(p.role)}</p>` : ''}
+        ${p.role ? `<p class="role">&gt; ${esc(p.role)}${(p.engines || []).length
+          ? `<br><span class="engines">// ${p.engines.map(esc).join(' · ')}</span>` : ''}</p>` : ''}
         <p class="lead">${esc(p.bio)}</p>
         <div class="btns">
           <a class="btn btn-primary" href="#projects">./view_projects.sh</a>

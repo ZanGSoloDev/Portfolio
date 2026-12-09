@@ -6,7 +6,8 @@
     "githubTopic": "",
     "githubExclude": ["Portfolio"],
     "githubIncludeForks": false,
-    "role": "Gameplay Programmer · Godot",
+    "role": "Gameplay Programmer / Tools Programmer",
+    "engines": ["Unreal Engine", "Unity", "Godot"],
     "bio": "I build games and tools. I love well-tuned mechanics, clean code, and small worlds that make you want to explore them.",
     "location": "Quebec, Canada",
     "avatar": "",
@@ -15,7 +16,7 @@
       "Write a few sentences about yourself here: your background, what you're passionate about, what you're looking for.",
       "You can add as many paragraphs as you like to the \"about\" list in projects.json."
     ],
-    "skills": ["Godot", "GDScript", "C#", "Python", "Git", "Blender"],
+    "skills": ["Unreal Engine", "Unity", "Godot", "C++", "C#", "GDScript", "Python", "Git", "Blender"],
     "available": true,
     "email": "",
     "contactText": "Got a question, a project idea, or an internship opportunity? Get in touch.",
