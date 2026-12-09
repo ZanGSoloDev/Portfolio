@@ -41,6 +41,18 @@ const Portfolio = (() => {
     return repos;
   }
 
+  // Moteur deviné à partir des topics du repo (GitHub ne détecte que le langage)
+  const ENGINES = [
+    [/^(unreal-engine-5|ue5|unreal5)$/, 'Unreal Engine 5'], [/^(unreal-engine-4|ue4)$/, 'Unreal Engine 4'],
+    [/^(unreal|unreal-engine|unrealengine)$/, 'Unreal Engine'], [/^godot-?4$/, 'Godot 4'],
+    [/^(godot|godot-engine|godotengine)$/, 'Godot'], [/^unity3d$|^unity$/, 'Unity'],
+    [/^gamemaker/, 'GameMaker'], [/^bevy$/, 'Bevy'], [/^love2d$/, 'LÖVE'], [/^pygame$/, 'Pygame'],
+  ];
+  function engineFromTopics(topics = []) {
+    for (const [re, name] of ENGINES) if (topics.some((t) => re.test(t))) return name;
+    return '';
+  }
+
   // Le « template » appliqué à chaque repo GitHub qui n'a pas de fiche dans projects.json
   function repoToProject(r) {
     const title = r.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -51,7 +63,8 @@ const Portfolio = (() => {
       title,
       description: r.description || 'Projet publié sur GitHub.',
       type: 'Repo GitHub',
-      engine: r.language || '',
+      engine: engineFromTopics(r.topics),
+      language: r.language || '',
       status: r.archived ? 'Archivé' : '',
       tags: r.topics.filter((t) => t !== 'portfolio'),
       date: (r.pushed || r.created || '').slice(0, 10),
@@ -191,14 +204,14 @@ const Portfolio = (() => {
           <div class="card-img">
             ${x.cover ? `<img src="${esc(assetUrl(x, x.cover))}" alt="" loading="lazy">` : ''}
             <span class="idx">${String(i + 1).padStart(2, '0')}</span>
-            ${x.engine ? `<span class="stack">${esc(x.engine)} / ${year(x.date)}</span>` : ''}
+            ${(x.engine || x.language) ? `<span class="stack">${esc(x.engine || x.language)} / ${year(x.date)}</span>` : ''}
             <span class="open">↗</span>
           </div>
           <div class="card-body">
             <div class="card-meta"><span>${esc([x.type, x.duration].filter(Boolean).join(' / '))}</span><span>${year(x.date)}</span></div>
             <h3>${esc(x.title)}</h3>
             <p>${esc(x.description)}</p>
-            ${tagList(x.tags, x.engine)}
+            ${tagList(x.tags, x.engine || x.language)}
             ${(x.highlights || []).length ? `<ul class="highlights">${x.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
           </div>
         </a>`).join('') : `<p class="empty">// aucun projet pour l'instant</p>`;
@@ -228,13 +241,13 @@ const Portfolio = (() => {
         <div class="crumbs"><a href="index.html">~</a> / <a href="index.html#projets">projets</a> / ${esc(proj.slug)}</div>
         <h1>${esc(proj.title)}</h1>
         <p class="lead">${esc(proj.description)}</p>
-        ${tagList(proj.tags, proj.engine)}
+        ${tagList(proj.tags, proj.engine || proj.language)}
         ${proj.cover ? `<div class="project-cover"><img src="${esc(assetUrl(proj, proj.cover))}" alt=""></div>` : ''}
       </div>`;
 
     // Fiche technique
     const facts = [
-      ['Type', proj.type], ['Moteur', proj.engine], ['Rôle', proj.role], ['Équipe', proj.team],
+      ['Type', proj.type], ['Moteur', proj.engine], ['Langage', proj.language], ['Rôle', proj.role], ['Équipe', proj.team],
       ['Durée', proj.duration], ['Date', fmtDate(proj.date)], ['Statut', proj.status],
       ['Étoiles', proj.stars ? `★ ${proj.stars}` : ''],
     ].filter(([, v]) => v);
