@@ -1,4 +1,4 @@
-/* Portfolio — style sombre « programmeur ». Change les couleurs ici. */
+/* Portfolio — dark developer style. Change the colors here. */
 :root {
   --bg: #0b0d12;
   --bg-2: #11141b;
@@ -7,8 +7,8 @@
   --text: #e8eaf0;
   --muted: #8a91a3;
   --dim: #5a6172;
-  --accent: #7ee787;      /* vert terminal */
-  --accent-2: #79c0ff;    /* bleu */
+  --accent: #7ee787;      /* terminal green */
+  --accent-2: #79c0ff;    /* blue */
   --warn: #ffa657;        /* orange */
   --radius: 10px;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -39,7 +39,7 @@ img { max-width: 100%; display: block; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--text); }
 
-/* Accueil — héro */
+/* Home — hero */
 .hero { position: relative; padding: 110px 0 100px; overflow: hidden; border-bottom: 1px solid var(--line);
   background:
     radial-gradient(ellipse 60% 50% at 80% 20%, rgba(126,231,135,.08), transparent),
@@ -54,7 +54,7 @@ img { max-width: 100%; display: block; }
 .hero .role { font-family: var(--mono); color: var(--accent-2); font-size: 16px; margin: 0 0 20px; }
 .hero .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 36px; }
 
-/* Fenêtre de terminal */
+/* Terminal window */
 .terminal { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: 0 20px 60px rgba(0,0,0,.5); font-family: var(--mono); font-size: 14px; overflow: hidden; }
 .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line); }
@@ -68,7 +68,7 @@ img { max-width: 100%; display: block; }
 .terminal-body .str { color: var(--warn); }
 .terminal-avatar { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; margin: 6px 0 6px 16px; border: 1px solid var(--line); }
 
-/* Boutons */
+/* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px;
   font: 500 14px var(--mono); transition: all .15s; border: 1px solid transparent; }
 .btn-primary { background: var(--accent); color: var(--bg); }
@@ -84,12 +84,13 @@ img { max-width: 100%; display: block; }
 .section h2, .project-gallery h2 { font-family: var(--display); font-size: clamp(32px, 4vw, 44px); margin: 0; letter-spacing: -.02em; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; font-family: var(--mono); }
+.filters[hidden] { display: none; }
 .chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 6px;
   padding: 6px 12px; font: 13px var(--mono); cursor: pointer; }
 .chip:hover { color: var(--text); border-color: var(--muted); }
 .chip.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
-/* Cartes projets */
+/* Project cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 40px 32px; }
 .card { display: flex; flex-direction: column; color: inherit; }
 .card-img { position: relative; aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden;
@@ -116,7 +117,7 @@ img { max-width: 100%; display: block; }
 .tag { border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 2px 8px; font: 12px var(--mono); }
 .tag.main { background: var(--text); color: var(--bg); border-color: var(--text); }
 
-/* À propos */
+/* About */
 .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
 .about-text p { font-size: 18px; color: var(--muted); margin: 0 0 18px; }
 .code-block { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px;
@@ -125,7 +126,7 @@ img { max-width: 100%; display: block; }
 .code-block .cm { color: var(--dim); }
 .empty { color: var(--muted); font-family: var(--mono); }
 
-/* Page projet */
+/* Project page */
 .project-hero { padding: 72px 0 0; }
 .project-hero .crumbs { font: 13px var(--mono); color: var(--dim); margin-bottom: 18px; }
 .project-hero .crumbs a { color: var(--muted); }
@@ -147,7 +148,7 @@ img { max-width: 100%; display: block; }
 
 /* Article (Markdown) */
 .article { font-size: 17px; line-height: 1.8; min-width: 0; }
-.article > h1:first-child { display: none; } /* le titre est déjà en haut */
+.article > h1:first-child { display: none; } /* the title is already shown at the top */
 .article h2 { font-family: var(--display); font-size: 30px; margin: 48px 0 16px; letter-spacing: -.02em; }
 .article h2::before { content: "## "; color: var(--accent); font-family: var(--mono); font-size: .7em; }
 .article h3 { font-size: 21px; margin: 36px 0 12px; }
@@ -177,13 +178,13 @@ img { max-width: 100%; display: block; }
 .gallery figcaption::before { content: "// "; color: var(--accent); }
 .back { display: inline-block; margin: 56px 0 88px; font: 500 14px var(--mono); color: var(--accent); }
 
-/* Visionneuse d'images */
+/* Image viewer */
 .lightbox { position: fixed; inset: 0; background: rgba(5,6,9,.94); display: grid; place-items: center; z-index: 20; padding: 24px; cursor: zoom-out; }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; cursor: default; }
 .lb-close { position: absolute; top: 16px; right: 22px; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; }
 
-/* Pied de page */
+/* Footer */
 .footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 80px 0 40px; }
 .footer h2 { font-family: var(--display); font-size: clamp(32px, 5vw, 56px); margin: 0 0 12px; text-transform: uppercase; letter-spacing: -.03em; }
 .footer p { margin: 0 0 28px; color: var(--muted); font-size: 18px; }

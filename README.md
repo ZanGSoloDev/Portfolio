@@ -1,101 +1,96 @@
 # Portfolio — Tristan Létourneau
 
-### 🌐 Voir le site : **[zangsolodev.github.io/Portfolio](https://zangsolodev.github.io/Portfolio/)**
+### 🌐 Visit the site: **[zangsolodev.github.io/Portfolio](https://zangsolodev.github.io/Portfolio/)**
 
-Site portfolio statique au style sombre « programmeur » (HTML/CSS/JS, aucune installation requise), hébergé gratuitement sur **GitHub Pages**.
-Les couleurs se changent en haut de `assets/style.css`.
+A static portfolio site with a dark, developer-style look (plain HTML/CSS/JS, nothing to install), hosted for free on **GitHub Pages**.
+Colors can be changed at the top of `assets/style.css`.
 
 ## Structure
 
 ```
-index.html            ← page d'accueil (profil + liste des projets)
-projet.html           ← page d'un projet (galerie + article)
-assets/               ← style.css et app.js
-projets/
-  projects.json       ← ton profil + la liste des projets
-  mon-projet/
-    README.md         ← l'article du projet (Markdown)
-    images/           ← les photos du projet
-serve.ps1             ← serveur local pour prévisualiser
+index.html            ← home page (profile + project list)
+project.html          ← project page (article + gallery)
+assets/               ← style.css and app.js
+projects/
+  projects.json       ← profile + manual projects
+  my-project/
+    README.md         ← the project's article (Markdown)
+    images/           ← the project's pictures
+serve.ps1             ← local server for previewing
 ```
 
-## Projets automatiques depuis GitHub
+## Automatic projects from GitHub
 
-Mets ton pseudo GitHub dans `projects.json` → `"profile"` → `"github": "ton-pseudo"`.
-Ensuite, **chaque repo public que tu crées apparaît automatiquement** sur le site, sans rien modifier :
+The GitHub username is set in `projects.json` → `"profile"` → `"github"`.
+**Every public repo shows up on the site automatically**, with nothing else to edit:
 
-| Sur le site          | Vient de ton repo GitHub                          |
-|----------------------|---------------------------------------------------|
-| Titre                | le nom du repo (`mon-super-jeu` → Mon Super Jeu)  |
-| Description          | la description du repo                            |
-| Tags                 | les *topics* du repo                              |
-| Langage              | le langage principal détecté par GitHub           |
-| Image                | l'image d'aperçu GitHub du repo                   |
-| Article              | le `README.md` du repo (ses images aussi)         |
-| Boutons              | lien vers le repo et vers le site web du repo     |
+| On the site    | Comes from the GitHub repo                          |
+|----------------|-----------------------------------------------------|
+| Title          | the repo name (`my-cool-game` → My Cool Game)       |
+| Description    | the repo description                                |
+| Tags           | the repo's *topics*                                 |
+| Engine         | guessed from topics (`unreal-engine-5`, `godot`, `unity`…) |
+| Language       | the main language detected by GitHub                |
+| Image          | the repo's GitHub preview image                     |
+| Article        | the repo's `README.md` (including its images)       |
+| Buttons        | links to the repo and to the repo's website         |
 
-Pour que ça rende bien, écris un bon `README.md` dans tes repos, avec des captures d'écran, et ajoute une description et des topics (sur GitHub, clique la roue ⚙ à côté de *About*).
+For best results, write a good `README.md` in each repo (with screenshots) and add a description and topics (on GitHub, click ⚙ next to *About*).
 
-Options dans `"profile"` :
-- `"githubTopic": "portfolio"` : n'affiche que les repos qui ont le topic `portfolio`. Laisse `""` pour tous les afficher.
-- `"githubExclude": ["repo-a-cacher"]` : repos à ne pas afficher. Ton repo `ton-pseudo.github.io` est déjà caché automatiquement.
-- `"githubIncludeForks": true` : affiche aussi les forks.
+Options in `"profile"`:
+- `"githubTopic": "portfolio"`: only show repos that have the `portfolio` topic. Leave it as `""` to show all of them.
+- `"githubExclude": ["repo-to-hide"]`: repos to hide. A `<username>.github.io` repo is hidden automatically.
+- `"githubIncludeForks": true`: show forks too.
 
-**Personnaliser un repo automatique :** ajoute une entrée dans `"projects"` avec `"repo": "nom-du-repo"`. Les champs que tu y mets (titre, cover, highlights…) remplacent ceux de GitHub. Si tu crées aussi `projets/<slug>/README.md`, il remplace le README du repo.
+**Customizing an automatic repo:** add an entry to `"projects"` with `"repo": "repo-name"`. Any fields you set there (title, cover, highlights…) override GitHub's. If you also create `projects/<slug>/README.md`, it replaces the repo's README.
 
-Note : l'API GitHub publique permet 60 requêtes par heure par visiteur. Le site garde les résultats en mémoire 10 minutes, donc c'est largement suffisant.
+Note: the public GitHub API allows 60 requests per hour per visitor. The site caches the results for 10 minutes, so that's plenty.
 
-## Ajouter un projet à la main (sans repo GitHub)
+## Adding a project manually (without a GitHub repo)
 
-1. Crée un dossier `projets/mon-projet/` (sans espaces ni accents) avec un `README.md` et un dossier `images/`.
-2. Dans le README, mets les images avec un chemin relatif : `![légende](images/photo.png)`.
-3. Ajoute une entrée dans `projets/projects.json` :
+1. Create a folder `projects/my-project/` (no spaces or accents) with a `README.md` and an `images/` folder.
+2. In the README, reference images with a relative path: `![caption](images/photo.png)`.
+3. Add an entry to `projects/projects.json`:
 
 ```json
 {
-  "slug": "mon-projet",
-  "title": "Mon projet",
-  "description": "Une phrase qui résume le projet.",
-  "type": "Jeu 3D",
-  "duration": "3 mois",
+  "slug": "my-project",
+  "title": "My project",
+  "description": "One sentence summarizing the project.",
+  "type": "3D game",
+  "duration": "3 months",
   "engine": "Godot 4",
-  "role": "Programmation",
-  "team": "Équipe de 4",
-  "status": "En cours",
-  "tags": ["Gameplay", "IA"],
-  "highlights": ["Point fort 1", "Point fort 2"],
+  "role": "Programming",
+  "team": "Team of 4",
+  "status": "In progress",
+  "tags": ["Gameplay", "AI"],
+  "highlights": ["Highlight 1", "Highlight 2"],
   "date": "2026-12-08",
   "pinned": false,
   "cover": "images/photo.png",
-  "gallery": [{ "src": "images/photo.png", "caption": "Légende" }],
-  "links": [{ "label": "Jouer", "url": "https://..." }]
+  "gallery": [{ "src": "images/photo.png", "caption": "Caption" }],
+  "links": [{ "label": "Play", "url": "https://..." }]
 }
 ```
 
-Seuls `slug`, `title` et `description` sont obligatoires : les autres champs n'apparaissent que si tu les remplis.
-`slug` doit avoir le même nom que le dossier. Les projets `"pinned": true` s'affichent en premier, puis les autres du plus récent au plus ancien.
+Only `slug`, `title` and `description` are required; other fields only show up when filled in.
+`slug` must match the folder name. Projects with `"pinned": true` show first, then the rest from newest to oldest.
 
-Ton nom, ton rôle, ta bio, ta photo (`avatar`), ton CV (`cv`, ex. `"cv.pdf"`), tes compétences (`skills`) et tes liens se modifient dans la section `"profile"`.
+Name, role, bio, photo (`avatar`), resume (`cv`, e.g. `"resume.pdf"`), skills (`skills`) and links are edited in the `"profile"` section.
 
-## Prévisualiser en local
+## Removing a project
+
+- **GitHub repo:** add its name to `githubExclude`, make the repo private, or use `githubTopic` to only show repos you've tagged.
+- **Manual project:** delete its entry in `projects.json` and its folder in `projects/`.
+
+## Local preview
 
 ```powershell
 .\serve.ps1
 ```
 
-Ouvre ensuite http://localhost:8080. Si tu double-cliques simplement sur `index.html`, le site ne marchera pas, parce que le navigateur bloque la lecture des fichiers locaux.
+Then open http://localhost:8080. Double-clicking `index.html` won't work, because browsers block reading local files.
 
-## Mettre en ligne sur GitHub Pages
+## Publishing
 
-1. Crée un repo **public** sur GitHub. Si tu le nommes `ton-pseudo.github.io`, le site sera à `https://ton-pseudo.github.io`.
-2. Envoie le contenu de ce dossier dans le repo :
-   ```powershell
-   git init
-   git add .
-   git commit -m "Premier commit du portfolio"
-   git branch -M main
-   git remote add origin https://github.com/ZanGSoloDev/Portfolio.git
-   git push -u origin main
-   ```
-3. Sur GitHub, va dans **Settings → Pages**, puis choisis **Deploy from a branch**, la branche `main` et le dossier `/ (root)`.
-4. Après une minute environ, le site est en ligne. À chaque `git push`, il se met à jour.
+The site is served by GitHub Pages (**Settings → Pages → Deploy from a branch → `main` / `(root)`**). Every `git push` updates it within a minute or two.

@@ -1,4 +1,4 @@
-# Petit serveur local pour prévisualiser le site : .\serve.ps1  puis ouvre http://localhost:8080
+# Small local server to preview the site: run .\serve.ps1 then open http://localhost:8080
 param([int]$Port = 8080)
 $root = $PSScriptRoot
 $types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css'; '.js'='text/javascript'; '.json'='application/json';
@@ -7,7 +7,7 @@ $types = @{ '.html'='text/html; charset=utf-8'; '.css'='text/css'; '.js'='text/j
 $listener = [System.Net.HttpListener]::new()
 $listener.Prefixes.Add("http://localhost:$Port/")
 $listener.Start()
-Write-Host "Site disponible sur http://localhost:$Port  (Ctrl+C pour arreter)"
+Write-Host "Site available at http://localhost:$Port  (Ctrl+C to stop)"
 try {
   while ($listener.IsListening) {
     $ctx = $listener.GetContext()
@@ -22,7 +22,7 @@ try {
         $ctx.Response.ContentLength64 = $bytes.Length
         $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
       } else { $ctx.Response.StatusCode = 404 }
-    } catch { Write-Host "Erreur: $_" }
+    } catch { Write-Host "Error: $_" }
     finally { $ctx.Response.Close() }
   }
 } finally { $listener.Stop() }

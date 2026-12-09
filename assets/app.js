@@ -1,6 +1,6 @@
-/* Portfolio — tout le contenu vient de projets/projects.json et du README.md de chaque projet. */
+/* Portfolio — all content comes from projects/projects.json, public GitHub repos, and each project's README.md. */
 const Portfolio = (() => {
-  const DATA_URL = 'projets/projects.json';
+  const DATA_URL = 'projects/projects.json';
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,7 +9,7 @@ const Portfolio = (() => {
   const fmtDate = (d) => {
     if (!d) return '';
     const date = new Date(d + 'T00:00:00');
-    return isNaN(date) ? esc(d) : date.toLocaleDateString('fr-CA', { year: 'numeric', month: 'long' });
+    return isNaN(date) ? esc(d) : date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
   };
 
   const tagList = (tags = [], main) => (tags.length || main)
@@ -18,15 +18,15 @@ const Portfolio = (() => {
   const linkBtns = (links = [], cls = 'btn-ghost') => links.map((l) =>
     `<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
 
-  // Chemin d'une image : URL complète telle quelle, sinon relative au dossier du projet
-  const assetUrl = (proj, path) => (/^https?:/i.test(path) ? path : `projets/${proj.slug}/${path}`);
+  // Image path: full URLs are kept as-is, otherwise relative to the project's folder
+  const assetUrl = (proj, path) => (/^https?:/i.test(path) ? path : `projects/${proj.slug}/${path}`);
 
-  /* ---------- Repos GitHub publics → projets automatiques ---------- */
+  /* ---------- Public GitHub repos → automatic projects ---------- */
   async function fetchRepos(user) {
     const key = `gh-repos:${user}`;
     try {
       const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
-      if (cached && Date.now() - cached.t < 10 * 60 * 1000) return cached.repos; // cache 10 min
+      if (cached && Date.now() - cached.t < 10 * 60 * 1000) return cached.repos; // 10 min cache
     } catch { /* ignore */ }
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`,
       { headers: { Accept: 'application/vnd.github+json' } });
@@ -41,7 +41,7 @@ const Portfolio = (() => {
     return repos;
   }
 
-  // Moteur deviné à partir des topics du repo (GitHub ne détecte que le langage)
+  // Engine guessed from the repo's topics (GitHub only detects the language)
   const ENGINES = [
     [/^(unreal-engine-5|ue5|unreal5)$/, 'Unreal Engine 5'], [/^(unreal-engine-4|ue4)$/, 'Unreal Engine 4'],
     [/^(unreal|unreal-engine|unrealengine)$/, 'Unreal Engine'], [/^godot-?4$/, 'Godot 4'],
@@ -53,19 +53,19 @@ const Portfolio = (() => {
     return '';
   }
 
-  // Le « template » appliqué à chaque repo GitHub qui n'a pas de fiche dans projects.json
+  // The template applied to every GitHub repo that has no entry in projects.json
   function repoToProject(r) {
     const title = r.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    const links = [{ label: 'Code source', url: r.url }];
-    if (r.homepage) links.unshift({ label: 'Voir le projet', url: r.homepage });
+    const links = [{ label: 'Source code', url: r.url }];
+    if (r.homepage) links.unshift({ label: 'View project', url: r.homepage });
     return {
       slug: r.name,
       title,
-      description: r.description || 'Projet publié sur GitHub.',
-      type: 'Repo GitHub',
+      description: r.description || 'Project published on GitHub.',
+      type: 'GitHub repo',
       engine: engineFromTopics(r.topics),
       language: r.language || '',
-      status: r.archived ? 'Archivé' : '',
+      status: r.archived ? 'Archived' : '',
       tags: r.topics.filter((t) => t !== 'portfolio'),
       date: (r.pushed || r.created || '').slice(0, 10),
       cover: `https://opengraph.githubassets.com/1/${r.owner}/${r.name}`,
@@ -79,21 +79,23 @@ const Portfolio = (() => {
     const user = (p.github || '').trim();
     if (!user) return [];
     let repos;
-    try { repos = await fetchRepos(user); } catch (e) { console.warn('Repos GitHub non chargés :', e); return []; }
+    try { repos = await fetchRepos(user); } catch (e) { console.warn('Could not load GitHub repos:', e); return []; }
     const exclude = new Set([`${user}.github.io`, ...(p.githubExclude || [])].map((s) => s.toLowerCase()));
     const out = [];
     for (const r of repos) {
       if (r.fork && !p.githubIncludeForks) continue;
       if (exclude.has(r.name.toLowerCase())) continue;
       if (p.githubTopic && !r.topics.includes(p.githubTopic)) continue;
-      // Si une fiche manuelle existe pour ce repo, on la complète au lieu d'en créer une nouvelle
+      // If a manual entry exists for this repo, fill it in instead of creating a new one
       const m = manual.find((x) => (x.repo || x.slug).toLowerCase() === r.name.toLowerCase());
       if (m) {
         m.github = r;
         m.description ||= r.description;
         m.date ||= (r.pushed || '').slice(0, 10);
+        m.language ||= r.language;
+        m.engine ||= engineFromTopics(r.topics);
         m.links ||= [];
-        if (!m.links.some((l) => l.url === r.url)) m.links.push({ label: 'Code source', url: r.url });
+        if (!m.links.some((l) => l.url === r.url)) m.links.push({ label: 'Source code', url: r.url });
         continue;
       }
       out.push(repoToProject(r));
@@ -103,7 +105,7 @@ const Portfolio = (() => {
 
   async function load() {
     const res = await fetch(DATA_URL, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`Impossible de lire ${DATA_URL} (${res.status})`);
+    if (!res.ok) throw new Error(`Could not read ${DATA_URL} (${res.status})`);
     const data = await res.json();
     data.profile = data.profile || {};
     const manual = data.projects || [];
@@ -119,20 +121,20 @@ const Portfolio = (() => {
     const mail = p.email ? `<a class="btn btn-primary" href="mailto:${esc(p.email)}">✉ ${esc(p.email)}</a>` : '';
     document.getElementById('footer').innerHTML = `
       <p class="mono" style="color:var(--accent);font-size:14px;margin-bottom:12px">// 03. contact</p>
-      <h2>On travaille ensemble ?</h2>
-      <p>${esc(p.contactText || 'Une question, une idée de projet ? Écris-moi.')}</p>
+      <h2>Let's work together</h2>
+      <p>${esc(p.contactText || 'Got a question or a project idea? Get in touch.')}</p>
       <div class="btns">${mail}${linkBtns(p.links)}</div>
-      <div class="copy"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>fait à la main · HTML/CSS/JS</span></div>`;
+      <div class="copy"><span>© ${new Date().getFullYear()} ${esc(p.name)}</span><span>handmade · HTML/CSS/JS</span></div>`;
   }
 
   function showError(el, err) {
     el.innerHTML = `<div class="error">error: ${esc(err.message)}<br>
-      <small>// ouvre le site avec serve.ps1 ou sur GitHub Pages, pas en double-cliquant le fichier.</small></div>`;
+      <small>// open the site with serve.ps1 or on GitHub Pages, not by double-clicking the file.</small></div>`;
   }
 
-  /* ---------- Page d'accueil ---------- */
+  /* ---------- Home page ---------- */
   async function renderHome() {
-    const grid = document.getElementById('projects');
+    const grid = document.getElementById('project-grid');
     let data;
     try { data = await load(); } catch (e) { return showError(grid, e); }
     const p = data.profile;
@@ -142,13 +144,13 @@ const Portfolio = (() => {
     const stack = p.skills || [];
     document.getElementById('hero').innerHTML = `
       <div>
-        <p class="hello">// bonjour, je suis</p>
+        <p class="hello">// hi, I'm</p>
         <h1>${esc(p.name)}</h1>
         ${p.role ? `<p class="role">&gt; ${esc(p.role)}</p>` : ''}
         <p class="lead">${esc(p.bio)}</p>
         <div class="btns">
-          <a class="btn btn-primary" href="#projets">./voir_projets.sh</a>
-          ${p.cv ? `<a class="btn btn-ghost" href="${esc(p.cv)}" target="_blank" rel="noopener">cv.pdf ↓</a>` : ''}
+          <a class="btn btn-primary" href="#projects">./view_projects.sh</a>
+          ${p.cv ? `<a class="btn btn-ghost" href="${esc(p.cv)}" target="_blank" rel="noopener">resume.pdf ↓</a>` : ''}
           ${linkBtns(p.links)}
         </div>
       </div>
@@ -160,29 +162,29 @@ const Portfolio = (() => {
           <div class="out">${esc(p.name)}${p.location ? ` · ${esc(p.location)}` : ''}</div>
           <div class="cmd">cat stack.txt</div>
           <div class="out">${stack.map((s) => `<span class="key">${esc(s)}</span>`).join(' · ')}</div>
-          <div class="cmd">ls projets/</div>
+          <div class="cmd">ls projects/</div>
           <div class="out">${data.projects.slice(0, 5).map((x) => `<span class="str">${esc(x.slug)}/</span>`).join('&nbsp;&nbsp;')}${data.projects.length > 5 ? `&nbsp;&nbsp;<span class="muted">… +${data.projects.length - 5}</span>` : ''}</div>
           <div class="cmd"><span class="cursor">▋</span></div>
         </div>
       </div>`;
 
-    // À propos
+    // About
     const about = [].concat(p.about || []).map((t) => `<p>${esc(t)}</p>`).join('');
     const str = (v) => `<span class="str">"${esc(v)}"</span>`;
-    document.getElementById('about').innerHTML = `
+    document.getElementById('about-content').innerHTML = `
       <div class="about">
-        <div><h2><span class="num">02.</span> À propos</h2></div>
+        <div><h2><span class="num">02.</span> About</h2></div>
         <div class="about-text">${about}
-          <pre class="code-block"><span class="cm">// moi.js</span>
-<span class="kw">const</span> moi = {
-  <span class="key">nom</span>: ${str(p.name)},${p.location ? `\n  <span class="key">lieu</span>: ${str(p.location)},` : ''}
+          <pre class="code-block"><span class="cm">// me.js</span>
+<span class="kw">const</span> me = {
+  <span class="key">name</span>: ${str(p.name)},${p.location ? `\n  <span class="key">location</span>: ${str(p.location)},` : ''}
   <span class="key">stack</span>: [${stack.map(str).join(', ')}],
-  <span class="key">disponible</span>: <span class="kw">${p.available === false ? 'false' : 'true'}</span>,
+  <span class="key">available</span>: <span class="kw">${p.available === false ? 'false' : 'true'}</span>,
 };</pre>
         </div>
       </div>`;
 
-    // Filtres par tag
+    // Tag filters
     const tags = [...new Set(data.projects.flatMap((x) => x.tags || []))].sort();
     const filters = document.getElementById('filters');
     let current = '';
@@ -200,7 +202,7 @@ const Portfolio = (() => {
     const draw = () => {
       const items = data.projects.filter((x) => !current || (x.tags || []).includes(current));
       grid.innerHTML = items.length ? items.map((x, i) => `
-        <a class="card" href="projet.html?p=${encodeURIComponent(x.slug)}">
+        <a class="card" href="project.html?p=${encodeURIComponent(x.slug)}">
           <div class="card-img">
             ${x.cover ? `<img src="${esc(assetUrl(x, x.cover))}" alt="" loading="lazy">` : ''}
             <span class="idx">${String(i + 1).padStart(2, '0')}</span>
@@ -214,12 +216,12 @@ const Portfolio = (() => {
             ${tagList(x.tags, x.engine || x.language)}
             ${(x.highlights || []).length ? `<ul class="highlights">${x.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
           </div>
-        </a>`).join('') : `<p class="empty">// aucun projet pour l'instant</p>`;
+        </a>`).join('') : `<p class="empty">// no projects yet</p>`;
     };
     draw();
   }
 
-  /* ---------- Page projet ---------- */
+  /* ---------- Project page ---------- */
   async function renderProject() {
     const article = document.getElementById('article');
     const slug = new URLSearchParams(location.search).get('p');
@@ -230,26 +232,26 @@ const Portfolio = (() => {
 
     const proj = data.projects.find((x) => x.slug === slug);
     if (!proj) {
-      article.innerHTML = `<p class="error">error 404: projet introuvable. <a href="index.html#projets">cd ../projets</a></p>`;
+      article.innerHTML = `<p class="error">error 404: project not found. <a href="index.html#projects">cd ../projects</a></p>`;
       return;
     }
-    const base = `projets/${proj.slug}/`;
+    const base = `projects/${proj.slug}/`;
     document.title = `${proj.title} — ${p.name || 'Portfolio'}`;
 
     document.getElementById('project-hero').innerHTML = `
       <div class="container">
-        <div class="crumbs"><a href="index.html">~</a> / <a href="index.html#projets">projets</a> / ${esc(proj.slug)}</div>
+        <div class="crumbs"><a href="index.html">~</a> / <a href="index.html#projects">projects</a> / ${esc(proj.slug)}</div>
         <h1>${esc(proj.title)}</h1>
         <p class="lead">${esc(proj.description)}</p>
         ${tagList(proj.tags, proj.engine || proj.language)}
         ${proj.cover ? `<div class="project-cover"><img src="${esc(assetUrl(proj, proj.cover))}" alt=""></div>` : ''}
       </div>`;
 
-    // Fiche technique
+    // Fact sheet
     const facts = [
-      ['Type', proj.type], ['Moteur', proj.engine], ['Langage', proj.language], ['Rôle', proj.role], ['Équipe', proj.team],
-      ['Durée', proj.duration], ['Date', fmtDate(proj.date)], ['Statut', proj.status],
-      ['Étoiles', proj.stars ? `★ ${proj.stars}` : ''],
+      ['Type', proj.type], ['Engine', proj.engine], ['Language', proj.language], ['Role', proj.role], ['Team', proj.team],
+      ['Duration', proj.duration], ['Date', fmtDate(proj.date)], ['Status', proj.status],
+      ['Stars', proj.stars ? `★ ${proj.stars}` : ''],
     ].filter(([, v]) => v);
     document.getElementById('sidebar').innerHTML = `
       <dl>${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -267,7 +269,7 @@ const Portfolio = (() => {
     }
 
     try {
-      // 1) README local (projets/<slug>/README.md)  2) sinon le README du repo GitHub
+      // 1) local README (projects/<slug>/README.md)  2) otherwise the GitHub repo's README
       let md = null, imgBase = base, linkBase = base;
       if (!proj.github || !proj.github.auto) {
         const res = await fetch(base + 'README.md', { cache: 'no-cache' });
@@ -277,13 +279,13 @@ const Portfolio = (() => {
         const g = proj.github;
         const raw = `https://raw.githubusercontent.com/${g.owner}/${g.name}/${g.branch}/`;
         const res = await fetch(raw + 'README.md');
-        md = res.ok ? await res.text() : `*Ce repo n'a pas encore de README.* [Voir sur GitHub](${g.url})`;
+        md = res.ok ? await res.text() : `*This repo doesn't have a README yet.* [View on GitHub](${g.url})`;
         imgBase = raw;
         linkBase = `${g.url}/blob/${g.branch}/`;
       }
-      if (md === null) throw new Error(`README.md introuvable pour « ${proj.slug} »`);
+      if (md === null) throw new Error(`README.md not found for "${proj.slug}"`);
       article.innerHTML = marked.parse(md);
-      // Les chemins relatifs (images/…) pointent vers le dossier du projet (ou le repo GitHub)
+      // Relative paths (images/…) point to the project's folder (or the GitHub repo)
       const isRel = (u) => u && !/^([a-z]+:|\/|#|data:)/i.test(u);
       article.querySelectorAll('img, video, source').forEach((el) => {
         const s = el.getAttribute('src');
@@ -294,7 +296,7 @@ const Portfolio = (() => {
         if (isRel(h)) a.setAttribute('href', linkBase + h.replace(/^\.\//, ''));
         if (/^https?:/i.test(a.getAttribute('href') || '')) { a.target = '_blank'; a.rel = 'noopener'; }
       });
-      // Coloration du code (GDScript est colorié comme du Python)
+      // Syntax highlighting (GDScript is highlighted as Python)
       if (window.hljs) {
         if (!hljs.getLanguage('gdscript')) hljs.registerAliases(['gdscript', 'gd'], { languageName: 'python' });
         article.querySelectorAll('pre code').forEach((el) => hljs.highlightElement(el));

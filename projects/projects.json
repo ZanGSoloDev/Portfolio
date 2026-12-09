@@ -6,19 +6,19 @@
     "githubTopic": "",
     "githubExclude": ["Portfolio"],
     "githubIncludeForks": false,
-    "role": "Programmeur gameplay · Godot",
-    "bio": "Je crée des jeux et des outils. J'aime les mécaniques bien réglées, le code propre et les petits mondes qui donnent envie d'être explorés.",
-    "location": "Québec, Canada",
+    "role": "Gameplay Programmer · Godot",
+    "bio": "I build games and tools. I love well-tuned mechanics, clean code, and small worlds that make you want to explore them.",
+    "location": "Quebec, Canada",
     "avatar": "",
     "cv": "",
     "about": [
-      "Écris ici quelques phrases sur toi : ton parcours, ce qui te passionne, ce que tu cherches.",
-      "Tu peux ajouter autant de paragraphes que tu veux dans la liste \"about\" de projects.json."
+      "Write a few sentences about yourself here: your background, what you're passionate about, what you're looking for.",
+      "You can add as many paragraphs as you like to the \"about\" list in projects.json."
     ],
     "skills": ["Godot", "GDScript", "C#", "Python", "Git", "Blender"],
     "available": true,
     "email": "",
-    "contactText": "Une question, une idée de projet ou un stage ? Écris-moi.",
+    "contactText": "Got a question, a project idea, or an internship opportunity? Get in touch.",
     "links": [
       { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristanletourneau/" },
       { "label": "GitHub", "url": "https://github.com/ZanGSoloDev" }
