@@ -158,6 +158,7 @@ const Portfolio = (() => {
     document.title = p.name ? `${p.name} — Portfolio` : 'Portfolio';
 
     const stack = p.skills || [];
+    const vcs = p.versionControl || [];
     document.getElementById('hero').innerHTML = `
       <div>
         <p class="hello">// hi, I'm</p>
@@ -179,6 +180,8 @@ const Portfolio = (() => {
           <div class="out">${esc(p.name)}${p.location ? ` · ${esc(p.location)}` : ''}</div>
           <div class="cmd">cat stack.txt</div>
           <div class="out">${stack.map((s) => `<span class="key">${esc(s)}</span>`).join(' · ')}</div>
+          ${vcs.length ? `<div class="cmd">cat version_control.txt</div>
+          <div class="out">${vcs.map((s) => `<span class="key">${esc(s)}</span>`).join(' · ')}</div>` : ''}
           <div class="cmd">ls projects/</div>
           <div class="out">${data.projects.slice(0, 5).map((x) => `<span class="str">${esc(x.slug)}/</span>`).join('&nbsp;&nbsp;')}${data.projects.length > 5 ? `&nbsp;&nbsp;<span class="muted">… +${data.projects.length - 5}</span>` : ''}</div>
           <div class="cmd"><span class="cursor">▋</span></div>
@@ -195,7 +198,7 @@ const Portfolio = (() => {
           <pre class="code-block"><span class="cm">// me.js</span>
 <span class="kw">const</span> me = {
   <span class="key">name</span>: ${str(p.name)},${p.location ? `\n  <span class="key">location</span>: ${str(p.location)},` : ''}
-  <span class="key">stack</span>: [${stack.map(str).join(', ')}],
+  <span class="key">stack</span>: [${stack.map(str).join(', ')}],${vcs.length ? `\n  <span class="key">versionControl</span>: [${vcs.map(str).join(', ')}],` : ''}
   <span class="key">available</span>: <span class="kw">${p.available === false ? 'false' : 'true'}</span>,
 };</pre>
         </div>
