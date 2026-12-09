@@ -1,4 +1,4 @@
-# Portfolio — ZanG
+# Portfolio — Tristan Létourneau
 
 ### 🌐 Voir le site : **[zangsolodev.github.io/Portfolio](https://zangsolodev.github.io/Portfolio/)**
 
