@@ -81,7 +81,8 @@ const Portfolio = (() => {
       engine: engineFromTopics(r.topics),
       language: r.language || '',
       status: r.archived ? 'Archived' : '',
-      tags: r.topics.filter((t) => t !== 'portfolio'),
+      // Engine topics are already shown as the engine tag, so don't repeat them
+      tags: r.topics.filter((t) => t !== 'portfolio' && !ENGINES.some(([re]) => re.test(t))),
       date: (r.pushed || r.created || '').slice(0, 10),
       cover: `https://opengraph.githubassets.com/1/${r.owner}/${r.name}`,
       links,
