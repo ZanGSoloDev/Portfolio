@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><span class="prompt">~/</span><span id="brand">portfolio</span><span class="cursor">_</span></a>
+      <nav class="nav-links">
+        <a href="index.html#projets"><span class="num">01.</span>projets</a>
+        <a href="index.html#a-propos"><span class="num">02.</span>à_propos</a>
+        <a href="#contact"><span class="num">03.</span>contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="project-hero" id="project-hero"></section>
+
+    <div class="container project-layout">
+      <article class="article" id="article"><p class="muted">// chargement…</p></article>
+      <aside class="sidebar" id="sidebar"></aside>
+    </div>
+
+    <section class="container project-gallery" id="gallery-section" hidden>
+      <h2><span class="num">//</span> Galerie</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <div class="container"><a class="back" href="index.html#projets">← cd ../projets</a></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fermer">✕</button>
+    <img alt="">
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="container" id="footer"></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
+  <script src="assets/app.js"></script>
+  <script>Portfolio.renderProject();</script>
+</body>
+</html>
