@@ -149,7 +149,7 @@ const Portfolio = (() => {
         <div class="btns">
           <a class="btn btn-primary" href="#projets">./voir_projets.sh</a>
           ${p.cv ? `<a class="btn btn-ghost" href="${esc(p.cv)}" target="_blank" rel="noopener">cv.pdf ↓</a>` : ''}
-          <a class="btn btn-ghost" href="#contact">contact</a>
+          ${linkBtns(p.links)}
         </div>
       </div>
       <div class="terminal">

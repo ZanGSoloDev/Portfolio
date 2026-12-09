@@ -20,6 +20,7 @@
     "email": "",
     "contactText": "Une question, une idée de projet ou un stage ? Écris-moi.",
     "links": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristanletourneau/" },
       { "label": "GitHub", "url": "https://github.com/ZanGSoloDev" }
     ]
   },
