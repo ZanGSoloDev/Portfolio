@@ -23,34 +23,5 @@
       { "label": "GitHub", "url": "https://github.com/ZanGSoloDev" }
     ]
   },
-  "projects": [
-    {
-      "slug": "exemple-jeu-godot",
-      "title": "Jeu de plateforme",
-      "description": "Un petit jeu de plateforme 2D fait avec Godot 4. C'est un exemple : remplace-le par ton projet.",
-      "type": "Plateforme 2D",
-      "duration": "4 semaines",
-      "engine": "Godot 4",
-      "role": "Programmation, game design",
-      "team": "Solo",
-      "status": "Terminé",
-      "tags": ["Gameplay", "Physique", "2D"],
-      "highlights": [
-        "Saut variable et coyote time",
-        "IA ennemie avec machine à états",
-        "Sauvegarde en JSON"
-      ],
-      "date": "2026-12-08",
-      "pinned": true,
-      "cover": "images/cover.svg",
-      "gallery": [
-        { "src": "images/cover.svg", "caption": "Écran titre" },
-        { "src": "images/niveau.svg", "caption": "Premier niveau" }
-      ],
-      "links": [
-        { "label": "Jouer sur itch.io", "url": "https://itch.io" },
-        { "label": "Code source", "url": "https://github.com" }
-      ]
-    }
-  ]
+  "projects": []
 }

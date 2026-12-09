@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#478cbf"/></linearGradient></defs>
-  <rect width="800" height="500" fill="url(#sky)"/>
-  <circle cx="650" cy="110" r="50" fill="#ffe082"/>
-  <path d="M0 380 L160 260 L300 360 L460 230 L640 350 L800 280 L800 500 L0 500Z" fill="#2c5364"/>
-  <rect y="420" width="800" height="80" fill="#3d7a3d"/>
-  <text x="400" y="200" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="56" font-weight="700" fill="#fff">MON JEU</text>
-  <text x="400" y="245" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="22" fill="#e0f0ff">image exemple — remplace-moi</text>
-</svg>
