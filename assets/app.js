@@ -266,7 +266,7 @@ const Portfolio = (() => {
 
     // Fact sheet
     const facts = [
-      ['Type', proj.type], ['Engine', proj.engine], ['Language', proj.language], ['Role', proj.role], ['Team', proj.team],
+      ['Project', proj.title], ['Type', proj.type], ['Engine', proj.engine], ['Language', proj.language], ['Role', proj.role], ['Team', proj.team],
       ['Duration', proj.duration], ['Date', fmtDate(proj.date)], ['Status', proj.status],
       ['Stars', proj.stars ? `★ ${proj.stars}` : ''],
     ].filter(([, v]) => v);
