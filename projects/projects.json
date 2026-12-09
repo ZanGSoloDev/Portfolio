@@ -21,7 +21,8 @@
     "contactText": "Got a question, a project idea, or an internship opportunity? Get in touch.",
     "links": [
       { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tristanletourneau/" },
-      { "label": "GitHub", "url": "https://github.com/ZanGSoloDev" }
+      { "label": "GitHub", "url": "https://github.com/ZanGSoloDev" },
+      { "label": "itch.io", "url": "https://tristan-letourneau.itch.io/" }
     ]
   },
   "projects": []
