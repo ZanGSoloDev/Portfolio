@@ -15,8 +15,23 @@ const Portfolio = (() => {
   const tagList = (tags = [], main) => (tags.length || main)
     ? `<div class="tags">${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}${main ? `<span class="tag main">${esc(main)}</span>` : ''}</div>` : '';
 
+  // Brand logo picked from the link's domain (icons from Simple Icons)
+  const ICONS = [
+    [/(^|\.)github\.com$/, 'github'], [/(^|\.)linkedin\.com$/, 'linkedin'], [/(^|\.)itch\.io$/, 'itchdotio'],
+    [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube'], [/(^|\.)artstation\.com$/, 'artstation'],
+    [/(^|\.)(x|twitter)\.com$/, 'x'], [/(^|\.)(discord\.gg|discord\.com)$/, 'discord'],
+    [/(^|\.)(steampowered|steamcommunity)\.com$/, 'steam'], [/(^|\.)gitlab\.com$/, 'gitlab'],
+  ];
+  const iconFor = (url) => {
+    try {
+      const host = new URL(url).hostname;
+      const hit = ICONS.find(([re]) => re.test(host));
+      return hit ? `<span class="icon" style="--icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${hit[1]}.svg')"></span>` : '';
+    } catch { return ''; }
+  };
+
   const linkBtns = (links = [], cls = 'btn-ghost') => links.map((l) =>
-    `<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+    `<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${iconFor(l.url)}${esc(l.label)} ↗</a>`).join('');
 
   // Image path: full URLs are kept as-is, otherwise relative to the project's folder
   const assetUrl = (proj, path) => (/^https?:/i.test(path) ? path : `projects/${proj.slug}/${path}`);

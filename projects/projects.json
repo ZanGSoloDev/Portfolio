@@ -9,13 +9,10 @@
     "role": "Gameplay Programmer / Tools Programmer",
     "engines": ["Unreal Engine", "Unity", "Godot"],
     "bio": "I build games and tools. I love well-tuned mechanics, clean code, and small worlds that make you want to explore them.",
-    "location": "Quebec, Canada",
+    "location": "Montreal, Quebec, Canada",
     "avatar": "",
     "cv": "",
-    "about": [
-      "Write a few sentences about yourself here: your background, what you're passionate about, what you're looking for.",
-      "You can add as many paragraphs as you like to the \"about\" list in projects.json."
-    ],
+    "about": [],
     "skills": ["Unreal Engine", "Unity", "Godot", "C++", "C#", "GDScript", "Python", "Git", "Blender"],
     "available": true,
     "email": "",
